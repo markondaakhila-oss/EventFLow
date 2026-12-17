@@ -11,22 +11,54 @@ export default function EndpointPage() {
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
 
+  const fetchRequests = useCallback(async () => {
+    const { data } = await api.get(`/api/endpoints/${id}/requests`);
+    return data;
+  }, [id]);
+
   const loadRequests = useCallback(async () => {
     try {
-      const { data } = await api.get(`/api/endpoints/${id}/requests`);
-      setRequests(data);
+      setRequests(await fetchRequests());
       setError('');
     } catch (err) {
       setError(errorText(err));
     }
-  }, [id]);
+  }, [fetchRequests]);
 
   useEffect(() => {
-    api.get(`/api/endpoints/${id}`).then((r) => setEndpoint(r.data)).catch((e) => setError(errorText(e)));
-    loadRequests();
-    const timer = setInterval(loadRequests, 3000);   // poll every 3 seconds
-    return () => clearInterval(timer);               // stop when leaving the page
-  }, [id, loadRequests]);
+    let ignore = false;
+
+    const loadEndpoint = async () => {
+      try {
+        const { data } = await api.get(`/api/endpoints/${id}`);
+        if (!ignore) setEndpoint(data);
+      } catch (err) {
+        if (!ignore) setError(errorText(err));
+      }
+    };
+
+    const pollRequests = async () => {
+      try {
+        const data = await fetchRequests();
+        if (ignore) return;
+        setRequests(data);
+        setError('');
+      } catch (err) {
+        if (!ignore) setError(errorText(err));
+      }
+    };
+
+    Promise.resolve().then(() => {
+      if (ignore) return;
+      loadEndpoint();
+      pollRequests();
+    });
+    const timer = setInterval(pollRequests, 3000);
+    return () => {
+      ignore = true;
+      clearInterval(timer);
+    };
+  }, [id, fetchRequests]);
 
   async function removeRequest(reqId) {
     try {

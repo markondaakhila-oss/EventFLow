@@ -3,8 +3,8 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  NavLink,
-  Link
+  Link,
+  useLocation
 } from 'react-router-dom';
 
 import {
@@ -19,10 +19,14 @@ import {
 import HomePage from './pages/HomePage';
 import EndpointPage from './pages/EndpointPage';
 
-function App() {
+function AppLayout() {
+  const { pathname, hash } = useLocation();
+  const dashboardActive = pathname === '/' && hash !== '#webhook-endpoints';
+  const endpointsActive = pathname.startsWith('/endpoints/') ||
+    (pathname === '/' && hash === '#webhook-endpoints');
+
   return (
-    <BrowserRouter>
-      <div className="app-layout">
+    <div className="app-layout">
 
         {/* Sidebar */}
         <aside className="sidebar">
@@ -39,24 +43,23 @@ function App() {
 
           <nav className="sidebar-nav">
 
-            <NavLink
-              to="/"
-              end
-              className={({ isActive }) =>
-                isActive ? 'nav-link active' : 'nav-link'
-              }
+            <Link
+              to="/#dashboard-top"
+              className={dashboardActive ? 'nav-link active' : 'nav-link'}
+              aria-current={dashboardActive ? 'page' : undefined}
             >
               <LayoutDashboard size={19} />
               <span>Dashboard</span>
-            </NavLink>
+            </Link>
 
-            <NavLink
-              to="/"
-              className="nav-link"
+            <Link
+              to="/#webhook-endpoints"
+              className={endpointsActive ? 'nav-link active' : 'nav-link'}
+              aria-current={endpointsActive ? 'page' : undefined}
             >
               <Webhook size={19} />
               <span>Endpoints</span>
-            </NavLink>
+            </Link>
 
           </nav>
 
@@ -132,7 +135,14 @@ function App() {
 
         </div>
 
-      </div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppLayout />
     </BrowserRouter>
   );
 }

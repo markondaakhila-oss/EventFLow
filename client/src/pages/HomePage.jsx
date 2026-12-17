@@ -1,6 +1,6 @@
 
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 import {
   Webhook,
@@ -18,30 +18,55 @@ import EndpointForm from '../components/EndpointForm';
 
 export default function HomePage() {
 
+  const { hash } = useLocation();
   const [endpoints, setEndpoints] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Fetch endpoints from the backend
+  const fetchEndpoints = useCallback(async () => {
+    const { data } = await api.get('/api/endpoints');
+    return data;
+  }, []);
+
+  // Fetch endpoints for manual refreshes and form updates
   const load = useCallback(async () => {
     try {
-      const { data } = await api.get('/api/endpoints');
-
-      setEndpoints(data);
+      setEndpoints(await fetchEndpoints());
       setError('');
-
     } catch (err) {
       setError(errorText(err));
-
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [fetchEndpoints]);
 
   // Load endpoints when the page opens
   useEffect(() => {
-    load();
-  }, [load]);
+    let ignore = false;
+
+    const loadInitialEndpoints = async () => {
+      try {
+        const data = await fetchEndpoints();
+        if (ignore) return;
+        setEndpoints(data);
+        setError('');
+      } catch (err) {
+        if (!ignore) setError(errorText(err));
+      } finally {
+        if (!ignore) setLoading(false);
+      }
+    };
+
+    Promise.resolve().then(loadInitialEndpoints);
+    return () => {
+      ignore = true;
+    };
+  }, [fetchEndpoints]);
+
+  useEffect(() => {
+    if (!hash) return;
+    document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
 
   // Delete an endpoint
   async function remove(id) {
@@ -62,7 +87,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="dashboard">
+    <div className="dashboard" id="dashboard-top">
 
       {/* Welcome section */}
       <section className="welcome-section">
@@ -147,7 +172,7 @@ export default function HomePage() {
       </section>
 
       {/* Main endpoint section */}
-      <section className="dashboard-section">
+      <section className="dashboard-section" id="webhook-endpoints">
 
         <div className="section-heading">
 
