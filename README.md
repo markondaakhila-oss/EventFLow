@@ -155,13 +155,19 @@ Open the local URL displayed by Vite, normally `http://localhost:5173`.
 
 ## Screenshots & Live Demo
 
-```text
-docs/
-├── dashboard.png
-├── create-endpoint.png
-├── endpoint-details.png
-└── request-details.png
-```
+**Live Application:** https://eventflow-nine-khaki.vercel.app/
+
+### Dashboard
+![EventFlow Dashboard](docs/dashboard.png)
+
+### Create Webhook Endpoint
+![Create Endpoint](docs/create-endpoint.png)
+
+### Generated Webhook URL
+![Webhook URL](docs/url-generation.png)
+
+### Captured Request Details
+![Request Details](docs/request-details.png)
 
 ## AI-Assisted Development – Code0
 
