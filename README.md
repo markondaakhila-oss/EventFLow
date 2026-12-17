@@ -56,7 +56,7 @@ Input Validation and Error Messages: Prevent invalid entries and display helpful
 
 
 ## Project Structure
-
+```
 EventFlow/
 │
 ├── .code0/
