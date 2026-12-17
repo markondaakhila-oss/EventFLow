@@ -1,7 +1,7 @@
 # EventFlow - Application Request Monitor
 A platform that allows users to receive, track, view, and inspect information sent from other application built using MERN stack.
- 
 
+ 
 **EventFlow** is a web-based platform that allows developers to create unique webhook endpoints, capture incoming HTTP requests, and inspect their details through a simple dashboard.
 
 Think of it as a digital mailbox for applications: every endpoint acts as a mailbox that receives information from other applications, stores it, and makes it available for inspection.
@@ -104,7 +104,7 @@ EventFlow/
 ### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/markondaakhila-oss/EventFLow.git
 cd EventFlow
 ```
 
@@ -171,24 +171,35 @@ Open the local URL displayed by Vite, normally `http://localhost:5173`.
 
 ## AI-Assisted Development – Code0
 
-Code0 was used as an AI development assistant during the building of EventFlow. It helped with improving existing features, making the application easier to use, and fixing development issues.
 
-Instead of using AI to build the entire project automatically, I used it to assist with specific tasks and reviewed and tested the changes.
+## AI Development Experience – Code0
 
-### Key Tasks Completed Using Code0
+I used the Code0 VS Code extension during development to understand the codebase, implement features, debug issues, and improve the application.
 
-1. **Improving Information Display:** Used Code0 to make the received request information easier to read and understand on the details page.
+### 1. Project Structure Analysis
+- Task: Asked Code0 to explain the frontend, backend, API routes, and database structure.
+- Verification: Reviewed the project folders and traced API communication.
+- Outcome: Understood the application architecture and component responsibilities.
 
-2. **Improving Navigation:** Used Code0 to improve the sidebar so users can easily move between the Dashboard and Endpoints sections.
+### 2. React Component Development
+- Task: Used Code0 to assist with dashboard, endpoint management, and request details components.
+- Verification: Checked component behavior, state handling, and UI interactions.
+- Outcome: Improved frontend organization and usability.
 
-3. **Improving Endpoint Creation:** Used Code0 to improve the endpoint creation form, including checking user input and preventing invalid submissions.
+### 3. Backend API and Database Integration
+- Task: Used Code0 to assist with Express APIs and MongoDB operations.
+- Verification: Reviewed API responses and tested database operations.
+- Outcome: Implemented endpoint creation and request storage and retrieval workflows.
 
-4. **Improving Endpoint Pages:** Used Code0 to improve how users navigate between their created URLs and view the information received by each one.
+### 4. Debugging and Error Handling
+- Task: Asked Code0 to identify and resolve frontend and backend issues.
+- Verification: Checked console errors and retested affected workflows.
+- Outcome: Fixed identified issues and improved application reliability.
 
-5. **Fixing Page Refresh Issues:** Used Code0 to resolve an issue where directly refreshing certain pages on the deployed application could result in a page-not-found error.
-
-
-Code0 helped make the development process more efficient while allowing me to understand, review, and verify the implemented features.
+### 5. Request Details UI Improvement
+- Task: Used Code0 to organize request metadata, query parameters, headers, and body sections, with formatted JSON and scrolling support.
+- Verification: Tested JSON, text, empty-body, and long-content display.
+- Outcome: Improved readability without changing existing backend logic or request formats.
 
 ## Limitations & Future Improvements
 
