@@ -51,28 +51,36 @@ a {
 
 .badge {
   display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
   padding: 5px 10px;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
-.badge.GET {
+.badge-get {
   background: #d1fae5;
   color: #047857;
 }
 
-.badge.POST {
+.badge-post {
   background: #dbeafe;
   color: #1d4ed8;
 }
 
-.badge.PUT {
+.badge-put {
   background: #fef3c7;
   color: #92400e;
 }
 
-.badge.DELETE {
+.badge-delete {
   background: #fee2e2;
   color: #b91c1c;
+}
+
+.badge-other {
+  background: #f1f5f9;
+  color: #475569;
 }
